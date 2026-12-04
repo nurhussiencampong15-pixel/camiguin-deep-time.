@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camiguin Deep Time — Island of Fire & Life</title>
+<style>
+:root{--bg:#071a18;--panel:#102722;--panel2:#0b211d;--line:#2c4b40;--ink:#eff7ef;--muted:#aec2b7;--mint:#63d6a0;--gold:#f3d58b;--lava:#ff806d;--sea:#0b3443}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#173b32 0,#071a18 55%);color:var(--ink);font:16px/1.58 system-ui,-apple-system,Segoe UI,sans-serif}
+header,main,footer{max-width:980px;margin:auto;padding-left:16px;padding-right:16px}header{padding-top:28px;padding-bottom:12px}h1,h2,h3{font-family:Georgia,serif;line-height:1.12}h1{font-size:clamp(2.2rem,7vw,4rem);margin:7px 0 10px}h2{font-size:clamp(1.55rem,4vw,2.2rem);margin:0 0 10px}h3{font-size:1.35rem;margin:0 0 8px}.eyebrow{color:var(--mint);font-size:.76rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.intro{color:var(--muted);max-width:780px}
+main{padding-bottom:35px}.card{background:linear-gradient(145deg,#122d26,#0d211d);border:1px solid var(--line);border-radius:22px;padding:19px;margin:16px 0;box-shadow:0 15px 40px #0003}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.bigtime{font:bold 1.4rem Georgia;color:var(--gold)}.muted{color:var(--muted)}.small{font-size:.9rem;color:var(--muted)}
+button,select{background:#0a201b;color:var(--ink);border:1px solid #426256;border-radius:999px;padding:10px 15px;font:inherit;cursor:pointer}
+button:hover,button.active{background:var(--mint);color:#062219;border-color:var(--mint)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}label{display:block;color:var(--muted);margin:10px 0 5px}input[type=range]{width:100%;accent-color:var(--mint)}
+.scene{border-radius:18px;overflow:hidden;background:linear-gradient(#9dd7dc,#e3edcf);color:#16352f}
+svg{display:block;width:100%;height:auto}.maptag{font:700 13px system-ui;fill:#17352f;paint-order:stroke;stroke:#e9f2df;stroke-width:4px;stroke-linejoin:round}
+.mapmark{cursor:pointer}.mapmark:focus{outline:4px solid #f2d68c}.island{fill:#438c61;stroke:#e4efc8;stroke-width:3;transition:all .5s}.ridge{fill:#52795b;stroke:#d4e4b5;stroke-width:1.5}.crater{fill:#8c5843;stroke:#613d32;stroke-width:2}.lava{fill:#ff8c4c;opacity:.9}.fault{fill:none;stroke:#d95f59;stroke-width:4;stroke-dasharray:8 7}.sea-line{fill:none;stroke:#1b5870;stroke-width:5;stroke-dasharray:10 7}
+.info{background:#091e19;border-left:5px solid var(--mint);border-radius:12px;padding:13px 15px;margin-top:12px;color:var(--muted)}.warn{border-left-color:var(--gold)}.danger{border-left-color:var(--lava)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tile{background:#0a303b;border:1px solid #214b54;border-radius:16px;padding:12px;min-width:0}.tile svg{max-height:190px}.tile h3{margin:8px 0 4px}.tile p{margin:4px 0;color:#d3e3db}
+.pill{display:inline-block;background:#173d31;color:#b8f0d3;border:1px solid #376b53;border-radius:999px;padding:3px 9px;font-size:.8rem;margin:2px}
+.conceptgrid button{border-radius:12px}.detail{min-height:92px;background:#091e19;border-radius:12px;padding:14px;color:var(--muted);margin-top:10px}
+.stat{background:#091e19;border:1px solid #27483d;border-radius:13px;padding:12px}.stat b{display:block;color:var(--mint);font-size:1.2rem}
+.chart{background:#091e19;border-radius:14px;padding:8px}.bar{fill:var(--mint)}.line{stroke:var(--mint);stroke-width:4;fill:none}.dash{stroke:var(--gold);stroke-width:2;stroke-dasharray:7 6}
+footer{color:var(--muted);font-size:.88rem;padding-bottom:30px}.sources li{margin:8px 0;overflow-wrap:anywhere}a{color:#7ce0b7}
+@media(max-width:620px){.card{padding:15px}.grid3{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.grid2,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">Interactive island science exhibit • Camiguin, Philippines</div>
+<h1>Camiguin: <span style="color:var(--mint)">Island of Fire & Life</span></h1>
+<p class="intro">Travel from today to <b>100 million years in the future</b>. Explore how Camiguin’s volcanoes, slopes, forests, streams and changing coastlines could reshape habitats — and how two endemic species might respond over many generations. This is a scientific scenario, not a forecast.</p>
+</header>
+<main>
+<section class="card">
+<div class="row"><div><div class="eyebrow">01 / Deep-time controls</div><h2>Move through Camiguin’s future</h2></div><div class="bigtime" id="timeLabel">Today</div></div>
+<div class="btns"><button class="jump active" data-year="0">Today</button><button class="jump" data-year="10">10 million</button><button class="jump" data-year="50">50 million</button><button class="jump" data-year="100">100 million</button></div>
+<label for="time">Time slider — drag all the way right for the 100-million-year state: <b id="timeText">0 million years</b></label><input id="time" type="range" min="0" max="100" value="0">
+<div class="btns"><button id="play">▶ Play deep time</button><button id="eruption">🌋 Illustrate eruption</button><button id="quake">〰 Illustrate fault shift</button><button id="reset">Reset</button></div>
+<div class="scene">
+<svg viewBox="0 0 760 480" role="img" aria-label="Conceptual map of Camiguin island showing volcanoes, forest zones, streams and coast">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a8dce0"/><stop offset="1" stop-color="#e7efd5"/></linearGradient></defs>
+<rect width="760" height="480" fill="url(#sky)"/>
+<path d="M0 350 Q150 330 280 355 T520 345 T760 355 L760 480 L0 480Z" fill="#3c9db0"/>
+<path id="camiguin" class="island" d="M95 310 Q120 265 155 246 L190 211 225 218 255 173 292 185 325 128 360 145 393 104 430 132 458 177 495 184 520 224 557 232 585 270 570 313 530 329 490 350 450 341 410 365 365 352 330 374 285 352 245 367 210 345 170 356 130 338Z"/>
+<g id="volcanicRelief">
+<path class="ridge" d="M215 232 L265 172 302 230Z"/><path class="ridge" d="M300 206 L360 112 418 213Z"/><path class="ridge" d="M400 224 L455 157 500 244Z"/><path d="M344 143 L360 112 378 143Z" fill="#e6e4d3"/>
+<path class="crater" d="M330 201 Q360 159 390 201 L378 214 342 214Z"/><path class="crater" d="M445 250 Q475 213 505 250 L494 262 456 262Z"/>
+</g>
+<path id="forest" d="M170 265 Q250 210 330 220 Q420 195 520 260 L535 320 Q420 340 330 330 Q240 345 175 315Z" fill="#1e6847" opacity=".48"/>
+<path id="stream" d="M356 220 Q325 260 345 290 T310 343" fill="none" stroke="#9be2e9" stroke-width="7"/>
+<path id="fault" class="fault" d="M205 200 Q300 255 370 260 T540 310"/>
+<path id="coastline" class="sea-line" d="M90 320 Q200 385 330 385 T590 320"/>
+<g class="mapmark" tabindex="0" data-info="Mount Hibok-Hibok is an active volcano on Camiguin. Eruptions can bury or burn local habitat, add new rock, alter drainage and create fresh volcanic soils. The timing and size of any future eruption cannot be predicted on a 100-million-year timescale."><circle cx="475" cy="235" r="13" fill="#fff1c4" stroke="#244c3a" stroke-width="2"/><text x="475" y="240" text-anchor="middle" font-size="15">🌋</text><text class="maptag" x="490" y="226">Hibok-Hibok</text></g>
+<g class="mapmark" tabindex="0" data-info="Mount Timpoong and the central highlands support important forest habitats. Uplift, erosion, landslides and changing rainfall can shift elevation zones and stream networks."><circle cx="355" cy="145" r="12" fill="#fff1c4" stroke="#244c3a" stroke-width="2"/><text x="355" y="150" text-anchor="middle" font-size="14">▲</text><text class="maptag" x="365" y="92">Timpoong highlands</text></g>
+<g class="mapmark" tabindex="0" data-info="Camiguin’s remaining broadleaf forests are crucial habitat for the endemic Camiguin Forest Mouse and Camiguin Hawk-Owl. Forest loss or fragmentation can reduce food, shelter and breeding sites."><circle cx="250" cy="285" r="12" fill="#fff1c4" stroke="#244c3a" stroke-width="2"/><text x="250" y="290" text-anchor="middle" font-size="14">🌳</text><text class="maptag" x="155" y="305">Forest refuges</text></g>
+<g class="mapmark" tabindex="0" data-info="The coast may change through erosion, sediment deposition, uplift, subsidence and sea-level change. A small island's area and shape are especially sensitive to these processes."><circle cx="570" cy="325" r="12" fill="#fff1c4" stroke="#244c3a" stroke-width="2"/><text x="570" y="330" text-anchor="middle" font-size="14">≈</text><text class="maptag" x="580" y="350">Changing coast</text></g>
+<text class="maptag" x="20" y="30">NORTH ↑</text><text class="maptag" x="20" y="455">Conceptual island map • not to scale</text>
+</svg>
+</div>
+<div class="detail" id="mapInfo">Tap a map marker to inspect a Camiguin feature and its effects.</div>
+<div class="detail" style="margin-top:14px;background:#0a303b">
+ <b>Regional locator — Mindanao and Camiguin</b>
+ <svg viewBox="0 0 640 270" role="img" aria-label="Schematic locator showing Mindanao and Camiguin moving northwest in the illustrative plate-motion scenario">
+  <rect width="640" height="270" rx="14" fill="#0b3b4b"/>
+  <text x="18" y="25" fill="#c2ded2" font-size="12">NORTH ↑ • schematic locator, not to scale</text>
+  <path d="M45 55 Q85 30 125 50 L155 82 148 113 172 145 158 181 128 207 99 190 82 160 58 131Z" fill="#3c8060" stroke="#dce9c8" stroke-width="2"/>
+  <text x="49" y="226" fill="#eff7ef" font-size="15" font-weight="bold">PALAWAN (locator)</text>
+  <g id="mindanaoMotion">
+   <path d="M250 95 Q275 75 305 86 L327 105 354 105 374 126 398 139 407 164 391 187 367 195 346 220 321 208 299 224 280 203 256 196 245 169 229 147Z" fill="#4b9165" stroke="#e2edcf" stroke-width="3"/>
+   <path d="M307 89 Q320 77 333 87 L340 99 329 109 315 105Z" fill="#4b9165" stroke="#e2edcf" stroke-width="2"/>
+   <circle cx="319" cy="66" r="6" fill="#ff806d" stroke="#fff" stroke-width="2"/>
+   <path d="M319 66 L382 43" stroke="#fff1c4" stroke-width="2"/>
+   <text x="387" y="43" fill="#fff1c4" font-size="16" font-weight="bold">Camiguin</text>
+   <text x="285" y="159" fill="#eff7ef" font-size="18" font-weight="bold">MINDANAO</text>
+  </g>
+  <path d="M530 200 L450 120" stroke="#f3d58b" stroke-width="5" stroke-dasharray="8 6" fill="none"/>
+  <path d="M450 120 L455 145 L475 125Z" fill="#f3d58b"/>
+  <text x="470" y="218" fill="#fff1c4" font-size="14" font-weight="bold">NW direction</text>
+  <text x="18" y="253" fill="#c2ded2" font-size="12">Mindanao + Camiguin are shown together as a moving regional block for this simplified scenario.</text>
+ </svg>
+ <p class="small">Camiguin lies just north of Mindanao, across the Bohol Sea. The green regional shape is a simplified locator, not a surveyed coastline. In this classroom scenario, the Mindanao–Camiguin region shifts northwest together; the detailed Camiguin close-up remains a separate island view.</p>
+ <div class="stat"><b id="driftReadout">0 km illustrative displacement</b><span class="small" id="driftSub">Assumed motion: 8 cm/year toward the northwest.</span></div>
+</div>
+<div class="detail" style="margin-top:12px">
+ <b>Plate-motion display</b>
+ <p class="small">The timeline applies a constant <b>8 cm/year northwestward</b> assumption so you can see the arithmetic change as you move from today to 100 million years. The map motion is visually compressed; it is not to scale.</p>
+ <div class="btns"><button id="motionToggle" aria-pressed="true" class="active">NW motion: ON</button><button id="motionHide">Hide motion</button></div>
+ <div id="motionReadout" class="small">At 8 cm/year, the assumed displacement accumulates with the selected time.</div>
+ <svg viewBox="0 0 640 86" role="img" aria-label="Northwestward direction arrow"><path d="M530 68 L125 18" stroke="#f3d58b" stroke-width="7" stroke-linecap="round" stroke-dasharray="12 8"/><path d="M125 18 L157 6 L148 37Z" fill="#f3d58b"/><text x="20" y="18" fill="#eff7ef" font-size="13">NW</text><text x="545" y="80" fill="#aec2b7" font-size="13">SE</text></svg>
+</div>
+<div class="info warn" id="geoNote"><b>Today:</b> Camiguin is a small, steep, volcanic island off northern Mindanao. Its landscape includes overlapping volcanic cones, central highlands, streams, coastal lowlands and forest remnants.</div>
+</section>
+
+<section class="card">
+<div class="eyebrow">02 / Two endemic lineages</div><h2>Choose a Camiguin species</h2>
+<p class="muted">These are the real present-day species. Move the timeline above to compare them with <b>hypothetical</b> descendants. The illustrations intentionally change as the scenario advances; they are not claims that evolution will produce these exact animals.</p>
+<div class="grid2">
+<div class="tile"><div id="mouseArt"></div><div class="pill" id="mouseStage">Living species • Today</div><h3>🐁 Camiguin Forest Mouse</h3><b><i>Apomys camiguinensis</i></b><p>Endemic forest mouse known from Camiguin. Its survival depends on suitable forest habitat, food, shelter and safe breeding sites.</p><button class="selectSpecies active" data-species="mouse">Explore mouse lineage</button></div>
+<div class="tile"><div id="owlArt"></div><div class="pill" id="owlStage">Living species • Today</div><h3>🦉 Camiguin Hawk-Owl</h3><b><i>Ninox leventisi</i></b><p>Endemic owl associated with remaining broadleaf forest on Camiguin. It depends on forest structure and prey availability.</p><button class="selectSpecies" data-species="owl">Explore owl lineage</button></div>
+</div>
+<div class="info" id="speciesInfo"><b>Present-day mouse:</b> A small forest mammal. Homeostasis helps it keep internal conditions stable despite changes in outside temperature and water availability. Homeostasis is not the same thing as evolutionary adaptation.</div>
+</section>
+
+<section class="card">
+<div class="eyebrow">03 / Evolution in action</div><h2>Watch a possible lineage branch</h2>
+<div class="row"><b id="lineageTitle">Camiguin Forest Mouse lineage</b><span class="pill" id="generation">Generation 0 • Today</span></div>
+<div class="scene" style="background:#0a303b;padding:10px"><svg viewBox="0 0 700 260" role="img" aria-label="Illustrative evolution branching diagram"><path d="M350 220 L350 140 M350 140 L175 65 M350 140 L525 65" stroke="#74d7a5" stroke-width="5" fill="none"/><circle cx="350" cy="140" r="9" fill="#f3d58b"/><g id="branchA"><rect x="45" y="25" width="260" height="90" rx="16" fill="#174b46" stroke="#63d6a0" stroke-width="2"/><text x="175" y="62" text-anchor="middle" fill="#eff7ef" font-size="17" font-weight="bold" id="branchAName">Forest refuge lineage</text><text x="175" y="88" text-anchor="middle" fill="#b9d5c8" font-size="13" id="branchADesc">Possible isolated population</text></g><g id="branchB"><rect x="395" y="25" width="260" height="90" rx="16" fill="#174b46" stroke="#f3d58b" stroke-width="2"/><text x="525" y="62" text-anchor="middle" fill="#eff7ef" font-size="17" font-weight="bold" id="branchBName">Slope-edge lineage</text><text x="525" y="88" text-anchor="middle" fill="#b9d5c8" font-size="13" id="branchBDesc">Possible isolated population</text></g><text x="350" y="248" text-anchor="middle" fill="#b9d5c8" font-size="13">One ancestral population • branching is conditional, not guaranteed</text></svg></div>
+<div class="detail" id="evolutionDetail">As habitats become separated, groups may experience different environmental pressures. If they remain isolated and accumulate inherited differences over many generations, speciation may occur. A lineage can also remain similar, move, or become extinct.</div>
+</section>
+
+<section class="card">
+<div class="eyebrow">04 / Change the environment</div><h2>Volcano-to-forest natural selection lab</h2>
+<p class="muted">Adjust the conditions. The model explains which traits might be favoured; it does not claim to predict exact genes or body shapes.</p>
+<label for="disturbance">Volcanic disturbance: <b id="disturbanceText">Low</b></label><input id="disturbance" type="range" min="0" max="100" value="20">
+<label for="forest">Connected forest remaining: <b id="forestText">75%</b></label><input id="forest" type="range" min="0" max="100" value="75">
+<label for="climate">Climate scenario: <b id="climateText">Warm / humid</b></label><input id="climate" type="range" min="0" max="100" value="50">
+<div class="grid3">
+<div class="stat"><b id="mousePressure">Moderate</b><span class="small">Mouse selection pressure</span></div>
+<div class="stat"><b id="owlPressure">Moderate</b><span class="small">Owl selection pressure</span></div>
+<div class="stat"><b id="habitatState">Mostly connected</b><span class="small">Forest habitat condition</span></div>
+</div>
+<div class="info" id="selectionExplain">With connected forest and relatively low disturbance, both species may find food and shelter. Variation already exists within populations. Individuals with heritable traits that improve survival and reproduction under local conditions may leave more offspring.</div>
+</section>
+
+<section class="card">
+<div class="eyebrow">05 / Population & carrying capacity</div><h2>How many can the island support?</h2>
+<p class="muted">Carrying capacity depends on food, nesting or shelter sites, water, habitat area, competition, disease and disturbance. The graph uses relative units, not real animal counts.</p>
+<label for="habitat">Suitable forest habitat: <b id="habitatText">75%</b></label><input id="habitat" type="range" min="0" max="100" value="75">
+<div class="chart"><svg viewBox="0 0 650 240" aria-label="Illustrative population growth curve"><path d="M55 20 V195 H620" stroke="#668276" stroke-width="2" fill="none"/><path id="capacity" d="M55 85 H620" class="dash"/><path id="populationCurve" d="M55 190 C150 185 170 115 260 95 S430 85 620 85" class="line"/><text x="60" y="16" fill="#b5c9bf" font-size="12">Relative population</text><text id="capLabel" x="615" y="76" fill="#f3d58b" text-anchor="end" font-size="13">Carrying capacity</text><text x="620" y="220" fill="#b5c9bf" text-anchor="end" font-size="12">Time →</text></svg></div>
+<div class="info" id="capacityExplain">With 75% suitable forest, the illustrative carrying capacity is relatively high. If eruptions or habitat loss reduce forest, food and shelter decline, so the population that can be supported may fall.</div>
+</section>
+
+<section class="card">
+<div class="eyebrow">06 / Biology concepts</div><h2>Tap to understand the connections</h2>
+<div class="btns conceptgrid">
+<button data-concept="homeostasis">Homeostasis</button><button data-concept="adaptation">Adaptation</button><button data-concept="selection">Natural selection</button><button data-concept="speciation">Speciation</button><button data-concept="biotech">Biotechnology</button><button data-concept="capacity">Carrying capacity</button><button data-concept="ecosystem">Ecosystem links</button>
+</div>
+<div class="detail" id="conceptDetail">Choose a concept. Each process connects environmental change to survival and biodiversity.</div>
+</section>
+
+<section class="card">
+<div class="eyebrow">07 / Biotechnology & conservation</div><h2>Can biotechnology help them survive?</h2>
+<div class="grid2">
+<div class="stat"><b>Biobanking</b>Preserve genetic samples and reference genomes where ethically and technically appropriate, keeping options for future research and conservation.</div>
+<div class="stat"><b>Genetic monitoring</b>Environmental DNA and genetic surveys can help detect populations, estimate diversity and identify isolated groups.</div>
+<div class="stat"><b>Assisted conservation</b>Captive breeding, disease screening and carefully managed movement between habitat patches may support recovery if evidence shows they are needed.</div>
+<div class="stat"><b>Habitat restoration</b>Native-plant restoration, wildlife corridors and watershed protection address the underlying causes of decline.</div>
+</div>
+<div class="info warn"><b>Important:</b> Biotechnology does not automatically make animals evolve or protect them from eruptions. Gene editing or engineered traits are uncertain, ethically complex and not assumed in this 100-million-year scenario. Protecting functioning habitat is the most direct conservation action today.</div>
+</section>
+
+<section class="card">
+<div class="eyebrow">08 / Evidence & uncertainty</div><h2>What science supports — and what is speculative</h2>
+<div class="info good"><b>Supported by present evidence</b><br>Camiguin is a volcanic island with multiple overlapping volcanic centres. Hibok-Hibok has a record of major historical eruptions. The island contains important endemic species and remaining forest habitats. Volcanoes, erosion, uplift/subsidence, rainfall and sea-level change can reshape habitats.</div>
+<div class="info warn"><b>Reasonable processes, uncertain outcomes</b><br>Over millions of years, repeated volcanism, erosion, slope failure, coastal change and tectonic movement could alter the island’s relief, area and habitat pattern. Isolated populations can diverge through natural selection, mutation, genetic drift and reduced gene flow.</div>
+<div class="info danger"><b>Highly speculative</b><br>The exact outline of Camiguin in 100 million years; whether either species survives; the appearance, names or number of descendant species; and any particular new adaptation. The island could be substantially reshaped, reduced, enlarged, fragmented or partly submerged. The model's future animals are illustrative possibilities only.</div>
+</section>
+
+<section class="card">
+<div class="eyebrow">09 / Scientific references</div><h2>Sources used</h2>
+<ul class="sources">
+<li><a href="https://volcano.si.edu/volcano.cfm?vn=271080" target="_blank" rel="noopener">Smithsonian Global Volcanism Program — Camiguin</a>: volcanic centres, composition and eruption history.</li>
+<li><a href="https://www.aseanbiodiversity.org/asean-heritage-parks/mts-timpoong-hibok-hibok-natural-monument/" target="_blank" rel="noopener">ASEAN Centre for Biodiversity — Mts. Timpoong-Hibok-Hibok Natural Monument</a>: endemic fauna, forest habitats, watershed and active volcano.</li>
+<li><a href="https://datazone.birdlife.org/species/factsheet/camiguin-boobook-ninox-leventisi" target="_blank" rel="noopener">BirdLife International — Camiguin Boobook (*Ninox leventisi*)</a>: forest habitat and ecology.</li>
+<li><a href="https://www.mammaldiversity.org/taxon/1003133/" target="_blank" rel="noopener">Mammal Diversity Database — *Apomys camiguinensis*</a>: taxonomy and original species description.</li>
+<li><a href="https://www.biodiversitylibrary.org/part/23783" target="_blank" rel="noopener">Heaney & Tabaranza (2006), Fieldiana Zoology</a>: original description of the Camiguin Forest Mouse.</li>
+<li><a href="https://www.keybiodiversityareas.org/en/site/factsheet/9790" target="_blank" rel="noopener">Key Biodiversity Areas — Camiguin Island</a>: island geography, elevation and habitat overview.</li>
+</ul>
+<p class="small">Model limitations: diagrams are conceptual and not to scale. The population graph is illustrative, not a census. A 100-million-year forecast for a small volcanic island and its species cannot be made with precision.</p>
+</section>
+<footer>Camiguin Deep Time • Interactive classroom conceptual model • Future forms and timelines are hypotheses, not established facts.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let year=0,playing=false,timer=null,selected='mouse',eventText='',motionOn=true;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function animalSVG(kind,future){
+ if(kind==='mouse'){
+  if(future===0)return `<svg viewBox="0 0 300 170"><ellipse cx="150" cy="104" rx="54" ry="39" fill="#8c7057"/><circle cx="112" cy="71" r="24" fill="#a98567"/><circle cx="188" cy="71" r="24" fill="#a98567"/><circle cx="150" cy="77" r="43" fill="#9a7b5f"/><ellipse cx="150" cy="90" rx="23" ry="17" fill="#c8a98a"/><circle cx="136" cy="76" r="5" fill="#171b18"/><circle cx="164" cy="76" r="5" fill="#171b18"/><path d="M150 96 Q160 105 171 96" stroke="#3a2921" stroke-width="3" fill="none"/><path d="M196 119 Q245 145 267 119" stroke="#b88b72" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M118 132 L104 151 M180 132 L195 151" stroke="#d7b99c" stroke-width="8" stroke-linecap="round"/></svg>`;
+  if(future===1)return `<svg viewBox="0 0 300 170"><ellipse cx="150" cy="105" rx="59" ry="42" fill="#806b4e"/><circle cx="111" cy="67" r="25" fill="#9d8565"/><circle cx="189" cy="67" r="25" fill="#9d8565"/><circle cx="150" cy="78" r="45" fill="#8c7656"/><ellipse cx="150" cy="93" rx="24" ry="17" fill="#d0b98e"/><circle cx="136" cy="77" r="5" fill="#171b18"/><circle cx="164" cy="77" r="5" fill="#171b18"/><path d="M195 118 Q247 145 272 117" stroke="#b48d6d" stroke-width="8" fill="none"/><path d="M113 130 L94 157 M187 130 L207 157" stroke="#d9c39a" stroke-width="10" stroke-linecap="round"/><path d="M95 157 L83 160 M207 157 L220 160" stroke="#d9c39a" stroke-width="5"/></svg>`;
+  return `<svg viewBox="0 0 300 170"><path d="M92 105 Q42 122 30 92 M208 105 Q258 122 270 92" stroke="#b99b72" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M110 45 l-8 -22 M190 45 l8 -22" stroke="#d5c39a" stroke-width="8"/><ellipse cx="150" cy="103" rx="67" ry="46" fill="#655b43"/><circle cx="105" cy="62" r="27" fill="#84775b"/><circle cx="195" cy="62" r="27" fill="#84775b"/><circle cx="150" cy="76" r="48" fill="#77684e"/><ellipse cx="150" cy="94" rx="25" ry="17" fill="#d2c39b"/><circle cx="135" cy="75" r="6" fill="#111"/><circle cx="165" cy="75" r="6" fill="#111"/><path d="M208 113 Q260 143 282 110" stroke="#a98b67" stroke-width="8" fill="none"/><path d="M112 133 L85 159 M188 133 L216 159" stroke="#d5c39a" stroke-width="12" stroke-linecap="round"/><path d="M85 159 l-13 1 M216 159 l13 1" stroke="#d5c39a" stroke-width="5"/></svg>`;
+ }else{
+  if(future===0)return `<svg viewBox="0 0 300 170"><ellipse cx="150" cy="85" rx="34" ry="47" fill="#8b6548"/><circle cx="150" cy="48" r="35" fill="#9c7654"/><ellipse cx="150" cy="59" rx="22" ry="18" fill="#d8bd8a"/><circle cx="138" cy="44" r="5" fill="#f3d58b"/><circle cx="162" cy="44" r="5" fill="#f3d58b"/><path d="M147 62 L153 62 L150 76Z" fill="#e0bd4d"/><path d="M118 85 L48 54 L63 112 L119 120 M182 85 L252 54 L237 112 L181 120" fill="#70523e" stroke="#d7c49a" stroke-width="4"/><path d="M137 128 L130 151 M163 128 L170 151" stroke="#e0bd4d" stroke-width="5"/></svg>`;
+  if(future===1)return `<svg viewBox="0 0 300 170"><ellipse cx="150" cy="82" rx="30" ry="46" fill="#80654b"/><circle cx="150" cy="48" r="34" fill="#947454"/><ellipse cx="150" cy="58" rx="23" ry="18" fill="#e0c997"/><circle cx="137" cy="43" r="7" fill="#f3d58b"/><circle cx="163" cy="43" r="7" fill="#f3d58b"/><path d="M147 62 L153 62 L150 77Z" fill="#d6a842"/><path d="M125 82 L70 39 L83 104 L126 116 M175 82 L230 39 L217 104 L174 116" fill="#4e644c" stroke="#d8d3a6" stroke-width="4"/><path d="M139 125 L132 153 M161 125 L168 153" stroke="#d6a842" stroke-width="5"/><path d="M150 15 l-10 -12 M150 15 l10 -12" stroke="#80654b" stroke-width="5"/></svg>`;
+  return `<svg viewBox="0 0 300 170"><path d="M128 48 Q150 2 172 48" stroke="#d7c49a" stroke-width="9" fill="none"/><path d="M112 85 L20 42 L40 126 L118 115 M188 85 L280 42 L260 126 L182 115" fill="#455e50" stroke="#d8d3a6" stroke-width="5"/><ellipse cx="150" cy="83" rx="26" ry="43" fill="#665b43"/><circle cx="150" cy="49" r="32" fill="#77684d"/><ellipse cx="150" cy="58" rx="22" ry="18" fill="#dfd0a6"/><circle cx="137" cy="44" r="7" fill="#e9bd49"/><circle cx="163" cy="44" r="7" fill="#e9bd49"/><path d="M147 62 L153 62 L150 77Z" fill="#c99936"/><path d="M129 82 L35 60 L51 119 L126 113 M171 82 L265 60 L249 119 L174 113" fill="#596d53" stroke="#d8d3a6" stroke-width="4"/><path d="M140 124 L135 151 M160 124 L165 151" stroke="#c99936" stroke-width="5"/><path d="M150 18 l-15 -12 M150 18 l15 -12" stroke="#77684d" stroke-width="5"/></svg>`;
+ }
+}
+function update(){
+ $('timeLabel').textContent=year===0?'Today':`+${year} million years`;
+ $('timeText').textContent=`${year} million years`;
+ const assumedKm=year*80; // 8 cm/year = 80 km per million years
+ $('driftReadout').textContent=`${assumedKm.toLocaleString()} km assumed NW displacement`;
+ $('driftSub').textContent=`${year} million years × 80 km per million years, using a constant 8 cm/year assumption.`;
+ $('mindanaoMotion').style.transform=motionOn?`translate(${-year*1.05}px,${-year*.34}px)`:'';
+ $('mindanaoMotion').style.transition='transform .35s ease';
+ $('motionReadout').textContent=motionOn?`NW motion ON: ${assumedKm.toLocaleString()} km is the arithmetic result under the constant-speed assumption. The locator shifts in a compressed visual track, not at geographic scale.`:'NW motion is hidden. Turn it on to display the illustrative regional drift.';
+ $('motionToggle').classList.toggle('active',motionOn);
+ $('motionToggle').setAttribute('aria-pressed',String(motionOn));
+ $('motionToggle').textContent=motionOn?'NW motion: ON':'Show NW motion';
+
+ document.querySelectorAll('.jump').forEach(b=>b.classList.toggle('active',+b.dataset.year===year));
+ const mouseStage=year<10?0:year<50?1:2,owlStage=year<10?0:year<50?1:2;
+ $('mouseArt').innerHTML=animalSVG('mouse',mouseStage);$('owlArt').innerHTML=animalSVG('owl',owlStage);
+ $('mouseStage').textContent=year===0?'Living species • Today':year<50?'Possible early divergence • Illustrative': 'Possible descendant forms • Speculative';
+ $('owlStage').textContent=year===0?'Living species • Today':year<50?'Possible early divergence • Illustrative': 'Possible descendant forms • Speculative';
+ $('camiguin').style.transform=`translate(${year*.18}px,${year*.05}px) scale(${1-year*.0018},${1-year*.001})`;
+ $('volcanicRelief').style.transform=`translate(${year*.05}px,${year*.06}px)`;
+ $('forest').style.opacity=String(clamp(.5-year*.003,.12,.5));
+ $('geoNote').innerHTML=year===0?'<b>Today:</b> Camiguin is a small, steep, volcanic island off northern Mindanao. Its landscape includes overlapping volcanic cones, central highlands, streams, coastal lowlands and forest remnants.':year<50?`<b>+${year} million years — scenario:</b> repeated eruptions, erosion and slope failures may create new rock surfaces while older cones wear down. Forest may retreat, recolonize and become separated into refuges. The island outline remains highly uncertain.`:`<b>+100 million years — speculative scenario:</b> Camiguin’s present volcanic profile may be deeply eroded, rebuilt or partly submerged. Some high ground could remain as isolated habitat refuges, but the island's exact shape and whether it remains above sea level cannot be predicted.`;
+ $('generation').textContent=`Generation ${Math.round(year*1000)} • ${year===0?'Today':`+${year} million years`}`;
+ $('lineageTitle').textContent=selected==='mouse'?'Camiguin Forest Mouse lineage':'Camiguin Hawk-Owl lineage';
+ $('branchAName').textContent=selected==='mouse'?'Moss-forest refuge form':'Montane forest hunter';
+ $('branchBName').textContent=selected==='mouse'?'Volcanic-slope forager':'Lowland forest-edge hunter';
+ $('branchADesc').textContent=year===0?'No future split assumed':'Possible traits shaped by local conditions';
+ $('branchBDesc').textContent=year===0?'One living species today':'A separate isolated population may diverge';
+ $('speciesInfo').innerHTML=selected==='mouse'?`<b>${year===0?'Present-day':'Hypothetical future'} mouse:</b> ${year===0?'A small forest mammal. Homeostasis helps regulate internal temperature and water balance.':'Possible descendant concept: a more robust ground-foraging form in some habitats, while a separate moss-forest population could remain smaller. These are illustrative alternatives, not known evolutionary outcomes.'}`:`<b>${year===0?'Present-day':'Hypothetical future'} hawk-owl:</b> ${year===0?'A forest-associated nocturnal owl that hunts prey. Its success depends on prey, roosting and nesting sites, and intact forest.':'Possible descendant concept: a montane forest hunter with broader manoeuvring wings in dense habitat, and a distinct lowland-edge hunter with a different hunting niche. These traits are speculative.'}`;
+ $('evolutionDetail').textContent=year===0?'Today, each is one living species. Populations already contain inherited variation, but no future adaptation is assumed.':year<50?'As eruptions, erosion and climate change shift the forest, populations may become separated on different slopes or in highland refuges. Natural selection can favour different heritable traits in each place; genetic drift also matters in small isolated populations.': 'After immense time, persistent isolation plus accumulated genetic differences could produce new species (speciation). But evolution has no fixed direction: either lineage could remain similar, branch into several species, move to other habitats, or go extinct.';
+}
+document.querySelectorAll('.jump').forEach(b=>b.addEventListener('click',()=>{year=+b.dataset.year;$('time').value=year;update()}));
+$('time').addEventListener('input',e=>{year=+e.target.value;update()});
+$('play').addEventListener('click',()=>{if(playing){clearInterval(timer);playing=false;$('play').textContent='▶ Play deep time';return}playing=true;$('play').textContent='Ⅱ Pause';timer=setInterval(()=>{year=year>=100?0:year+1;$('time').value=year;update()},120)});
+$('reset').addEventListener('click',()=>{year=0;$('time').value=0;$('disturbance').value=20;$('forest').value=75;$('climate').value=50;$('habitat').value=75;update();labs()});
+$('eruption').addEventListener('click',()=>{$('geoNote').innerHTML='<b>Volcanic event illustration:</b> An eruption may destroy nearby vegetation, bury soil, alter streams and create fresh ash or lava surfaces. Later, pioneer plants can recolonize. This is a teaching scenario, not a prediction of an imminent eruption.';$('volcanicRelief').style.filter='drop-shadow(0 0 12px #ff7b43)';setTimeout(()=>$('volcanicRelief').style.filter='',1200)});
+$('quake').addEventListener('click',()=>{$('fault').style.transform='translate(10px,-4px)';$('geoNote').innerHTML='<b>Fault movement illustration:</b> Fault displacement can fracture and offset rock, trigger landslides and change drainage paths. The amount and direction of any future movement are uncertain.';setTimeout(()=>$('fault').style.transform='',900)});
+$('motionToggle').addEventListener('click',()=>{motionOn=true;update()});
+$('motionHide').addEventListener('click',()=>{motionOn=false;update()});
+document.querySelectorAll('.mapmark').forEach(m=>{const show=()=> $('mapInfo').textContent=m.dataset.info;m.addEventListener('click',show);m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}})});
+document.querySelectorAll('.selectSpecies').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.species;document.querySelectorAll('.selectSpecies').forEach(x=>x.classList.toggle('active',x===b));update()}));
+const concepts={
+homeostasis:'Homeostasis is how an organism maintains stable internal conditions (for example, temperature and water balance) as its surroundings change. It helps an individual survive short-term variation; it does not itself change inherited traits across generations.',
+adaptation:'An adaptation is an inherited trait that improves survival or reproduction in a particular environment. If forest becomes cooler, drier or more fragmented, different traits may become advantageous. A trait is not deliberately acquired because an animal “needs” it.',
+selection:'Natural selection occurs when heritable differences cause some individuals to leave more offspring than others. Volcanic disturbance may change food, shelter and predators, changing which traits are favoured.',
+speciation:'Speciation may occur when populations become reproductively isolated and accumulate genetic differences over many generations. Island topography and habitat fragmentation can reduce gene flow, but isolation alone does not guarantee a new species.',
+biotech:'Biotechnology can support conservation through genetic monitoring, biobanking, disease screening, assisted breeding and habitat restoration planning. It may help preserve genetic diversity, but it cannot guarantee survival or replace intact ecosystems.',
+capacity:'Carrying capacity is the population an environment can support over time. Eruptions, forest loss or prey decline can lower it; recovery and habitat restoration can raise it. Populations may overshoot and then decline.',
+ecosystem:'Volcanoes and climate shape land, soils, streams and forests. Those habitats determine food and shelter. Mouse populations can affect seeds and insects; owls can affect prey populations. Changes at one level can ripple through the food web and biodiversity.'
+};
+document.querySelectorAll('[data-concept]').forEach(b=>b.addEventListener('click',()=>{$('conceptDetail').textContent=concepts[b.dataset.concept];document.querySelectorAll('[data-concept]').forEach(x=>x.classList.toggle('active',x===b))}));
+function labs(){
+ let d=+$('disturbance').value,f=+$('forest').value,c=+$('climate').value,h=+$('habitat').value;
+ $('disturbanceText').textContent=d<30?'Low':d<70?'Moderate':'High';
+ $('forestText').textContent=f+'%';$('climateText').textContent=c<33?'Cooler / wetter':c<67?'Warm / humid':'Hotter / drier';
+ $('mousePressure').textContent=d>65?'High':f<35?'High':c>70?'Moderate–high':'Moderate';
+ $('owlPressure').textContent=f<40?'High':d>65?'High':'Moderate';
+ $('habitatState').textContent=f>70?'Mostly connected':f>35?'Fragmented':'Severely reduced';
+ $('selectionExplain').textContent=`With ${d<30?'low':d<70?'moderate':'high'} volcanic disturbance and ${f}% connected forest, habitat conditions change. The mouse may face changes in ground cover, seeds, insects and shelter; the owl may face changes in prey and nesting/roosting trees. Selection acts only on inherited variation already present or arising through mutation. The climate slider represents a broad scenario, not a local forecast.`;
+ $('habitatText').textContent=h+'%';let y=185-(h*1.1);$('capacity').setAttribute('d',`M55 ${y} H620`);$('capLabel').setAttribute('y',y-9);
+ $('populationCurve').setAttribute('d',`M55 190 C150 185 170 ${y+55} 260 ${y+20} S430 ${y} 620 ${y}`);
+ $('capacityExplain').textContent=`At ${h}% suitable habitat, the model's relative carrying capacity is ${h<25?'very low':h<55?'moderate':'relatively high'}. This is not an animal census. If eruptions, erosion or human-driven forest loss reduce habitat, food and shelter become limiting and populations may decline.`;
+}
+['disturbance','forest','climate','habitat'].forEach(id=>$(id).addEventListener('input',labs));
+update();labs();
+</script>
+</body></html>
